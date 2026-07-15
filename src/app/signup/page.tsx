@@ -1,21 +1,36 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 
 export default function SignUpPage() {
+  const router = useRouter();
+
   const [user, setUser] = React.useState({
     email: "",
     password: "",
     username: "",
   });
-  const router = useRouter();
+
+  const [buttonDisabled, setButtonDisabled] = React.useState(false);
 
   const onSignUp = async () => {
     // Add your signup logic here
   };
+
+  useEffect(() => {
+    if (
+      user.email.length > 0 &&
+      user.password.length > 0 &&
+      user.username.length > 0
+    ) {
+      setButtonDisabled(false);
+    } else {
+      setButtonDisabled(true);
+    }
+  });
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-6 sm:px-6 lg:px-8">
@@ -88,17 +103,12 @@ export default function SignUpPage() {
 
           {/* Submit Button */}
           <button
+            onClick={onSignUp}
             type="button"
-            onClick={() => {
-              if (user.email && user.password && user.username) {
-                onSignUp();
-              } else {
-                alert("Please fill all fields");
-              }
-            }}
-            className="kawaii-btn w-full px-4 py-3 mt-4 font-extrabold rounded-full hover:scale-[1.01] active:scale-95 transform transition-all duration-150"
+            className={`w-full py-2 px-4 rounded-lg text-white font-semibold ${buttonDisabled ? "bg-gray-400 cursor-not-allowed" : "bg-pink-500 hover:bg-pink-600 transition-colors duration-200"}`}
+            disabled={buttonDisabled}
           >
-            Sign Up 🌈
+            {buttonDisabled ? "No signup" : "signup"}
           </button>
         </div>
 
