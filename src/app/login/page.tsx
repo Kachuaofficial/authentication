@@ -1,8 +1,108 @@
-export default function LoginPage() {
+"use client";
 
-    return(
-        <div className="flex ">
-            <h1 className="text-center text-white text-2xl p-3">login</h1>
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import axios from "axios";
+
+export default function LoginPage() {
+  const [user, setUser] = React.useState({
+    email: "",
+    password: "",
+  });
+  const router = useRouter();
+
+  const onLogin = async () => {
+    // Add your login logic here
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen py-6 sm:px-6 lg:px-8">
+      {/* Form Container / Card */}
+      <div className="w-full max-w-md p-8 space-y-6 rounded-3xl kawaii-card">
+        {/* Header */}
+        <div className="text-center">
+          <h1 className="text-4xl font-extrabold kawaii-accent tracking-tight">
+            Welcome back!
+          </h1>
+          <p className="mt-2 text-sm kawaii-subtle">
+            Log in to your account to continue
+          </p>
         </div>
-    )
+
+        <div className="space-y-5">
+          {/* Email Input */}
+          <div className="flex flex-col space-y-1">
+            <label
+              htmlFor="email"
+              className="text-sm font-medium kawaii-subtle"
+            >
+              Email Address
+            </label>
+            <input
+              id="email"
+              type="email"
+              placeholder="john@example.com"
+              value={user.email}
+              onChange={(e) => setUser({ ...user, email: e.target.value })}
+              className="kawaii-input w-full placeholder:italic placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-all duration-200"
+            />
+          </div>
+
+          {/* Password Input */}
+          <div className="flex flex-col space-y-1">
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor="password"
+                className="text-sm font-medium kawaii-subtle"
+              >
+                Password
+              </label>
+              {/* Optional: Forgot password link placeholder */}
+              <Link
+                href="#"
+                className="text-sm font-medium text-indigo-400 hover:text-indigo-300 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              value={user.password}
+              onChange={(e) => setUser({ ...user, password: e.target.value })}
+              className="kawaii-input w-full placeholder:italic placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-all duration-200"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="button"
+            onClick={() => {
+              if (user.email && user.password) {
+                onLogin();
+              } else {
+                alert("Please fill all fields");
+              }
+            }}
+            className="kawaii-btn w-full px-4 py-3 mt-4 font-extrabold rounded-full hover:scale-[1.01] active:scale-95 transform transition-all duration-150"
+          >
+            Log In ✨
+          </button>
+        </div>
+
+        {/* Footer Link */}
+        <p className="text-sm text-center text-gray-400">
+          Don't have an account yet?{" "}
+          <Link
+            href="/signup"
+            className="font-medium text-indigo-400 hover:text-indigo-300 hover:underline transition-colors duration-200"
+          >
+            Sign up here
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
 }
