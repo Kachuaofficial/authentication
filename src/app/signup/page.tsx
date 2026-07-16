@@ -4,6 +4,8 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import toast from "react-hot-toast";
+import { log } from "console";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -16,8 +18,24 @@ export default function SignUpPage() {
 
   const [buttonDisabled, setButtonDisabled] = React.useState(false);
 
+  const [loading, setLoading] = React.useState(false);
+
   const onSignUp = async () => {
     // Add your signup logic here
+
+    try {
+      setLoading(true);
+      const response =  await axios.post("/api/users/signup", user)
+      console.log("signup success", response.data);
+      router.push("/login")
+      
+    } catch (error:any) {
+      console.log("signup failed", error.message);
+      
+      toast.error(error.message)
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -34,14 +52,15 @@ export default function SignUpPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-6 sm:px-6 lg:px-8">
+
+          <h1>{loading ? "Processing" : "Signup"}</h1>
       {/* Form Container / Card */}
-      <div className="w-full max-w-md p-8 space-y-6 rounded-3xl kawaii-card">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-4xl font-extrabold kawaii-accent tracking-tight">
+          <h1 className="text-4xl font-extrabold  tracking-tight">
             ✨ Create an account
           </h1>
-          <p className="mt-2 text-sm kawaii-subtle">
+          <p className="mt-2 text-sm">
             Sign up to get started with our platform
           </p>
         </div>
@@ -122,7 +141,6 @@ export default function SignUpPage() {
             Log in here
           </Link>
         </p>
-      </div>
     </div>
   );
 }
